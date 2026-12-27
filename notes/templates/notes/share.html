@@ -1,0 +1,18 @@
+{% extends "notes/base.html" %}
+
+{% block title %}Поделиться заметкой{% endblock %}
+
+{% block content %}
+    {% if sent %}
+        <h1>Электронное письмо успешно отправлено</h1>
+        <p>Заметка «{{ note.title }}» отправлена на адрес {{ form.cleaned_data.to }}.</p>
+        <p><a href="{{ note.get_absolute_url }}">Вернуться к заметке</a></p>
+    {% else %}
+        <h1>Поделиться заметкой «{{ note.title }}»</h1>
+        <form method="post">
+            {{ form.as_p }}
+            {% csrf_token %}
+            <input type="submit" value="Отправить письмо">
+        </form>
+    {% endif %}
+{% endblock %}

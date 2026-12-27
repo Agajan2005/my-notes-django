@@ -1,0 +1,17 @@
+{% extends "notes/base.html" %}
+
+{% block title %}Добавлен комментарий{% endblock %}
+
+{% block content %}
+    {% if comment %}
+        <h2>Ваш комментарий добавлен.</h2>
+        <p><a href="{{ note.get_absolute_url }}">Вернуться к заметке</a></p>
+    {% else %}
+        <h2>Добавить комментарий</h2>
+        <form action="{% url 'notes:note_comment' note.id %}" method="post">
+            {{ form.as_p }}
+            {% csrf_token %}
+            <p><input type="submit" value="Добавить комментарий"></p>
+        </form>
+    {% endif %}
+{% endblock %}

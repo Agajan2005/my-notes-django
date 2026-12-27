@@ -1,0 +1,6 @@
+asgiref==3.14.0
+Django==6.1.4
+django-taggit==7.0.0
+Markdown==3.11.5
+sqlparse==0.6.1
+tzdata==2026.6

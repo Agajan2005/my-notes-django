@@ -1,0 +1,29 @@
+{% extends "notes/base.html" %}
+{% load note_tags %}
+
+{% block title %}Мои заметки{% endblock %}
+
+{% block content %}
+    <h1>Мои заметки</h1>
+    {% if tag %}
+        <h2>Заметки с тегом «{{ tag.name }}»</h2>
+    {% endif %}
+    {% for note in notes %}
+        <h2>
+            <a href="{{ note.get_absolute_url }}">{{ note.title }}</a>
+        </h2>
+        <p class="tags">
+            Теги:
+            {% for tag in note.tags.all %}
+                <a href="{% url 'notes:note_list_by_tag' tag.slug %}">{{ tag.name }}</a>{% if not forloop.last %}, {% endif %}
+            {% empty %}
+                нет
+            {% endfor %}
+        </p>
+        <p class="date">
+            Опубликовано {{ note.publish }} пользователем {{ note.author }}
+        </p>
+        {{ note.body|markdown|truncatewords_html:30 }}
+    {% endfor %}
+    {% include "notes/pagination.html" with page=notes %}
+{% endblock %}

@@ -1,0 +1,41 @@
+{% extends "notes/base.html" %}
+{% load note_tags %}
+
+{% block title %}{{ note.title }}{% endblock %}
+
+{% block content %}
+    <h1>{{ note.title }}</h1>
+    <p class="date">
+        Опубликовано {{ note.publish }} пользователем {{ note.author }}
+    </p>
+    {{ note.body|markdown }}
+    <p>
+        <a href="{% url 'notes:note_share' note.id %}">Поделиться этой заметкой</a>
+    </p>
+
+    <h2>Похожие заметки</h2>
+    {% for similar in similar_notes %}
+        <p><a href="{{ similar.get_absolute_url }}">{{ similar.title }}</a></p>
+    {% empty %}
+        Похожих заметок пока нет.
+    {% endfor %}
+
+    {% with comments.count as total_comments %}
+        <h2>Комментарии ({{ total_comments }})</h2>
+    {% endwith %}
+    {% for comment in comments %}
+        <div class="comment">
+            <p class="info">Комментарий {{ forloop.counter }} от <b>{{ comment.name }}</b>, {{ comment.created }}</p>
+            {{ comment.body|linebreaks }}
+        </div>
+    {% empty %}
+        <p>Комментариев пока нет.</p>
+    {% endfor %}
+
+    <h2>Добавить комментарий</h2>
+    <form action="{% url 'notes:note_comment' note.id %}" method="post">
+        {{ form.as_p }}
+        {% csrf_token %}
+        <p><input type="submit" value="Добавить комментарий"></p>
+    </form>
+{% endblock %}

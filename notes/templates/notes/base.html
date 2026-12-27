@@ -1,0 +1,32 @@
+{% load note_tags %}
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Мои заметки{% endblock %}</title>
+    <link href="{% static 'css/notes.css' %}" rel="stylesheet">
+</head>
+<body>
+    <div id="content">
+        {% block content %}{% endblock %}
+    </div>
+    <div id="sidebar">
+        <h2>Мои заметки</h2>
+        <p>Это приложение для ведения заметок. Всего опубликовано: <b>{% total_notes %}</b>.</p>
+        <p><a href="{% url 'notes:note_feed' %}">Подписаться на RSS-ленту</a></p>
+        <p><a href="{% url 'notes:note_search' %}">Поиск по заметкам</a></p>
+
+        <h3>Последние заметки</h3>
+        {% show_latest_notes 3 %}
+
+        <h3>Самые комментируемые</h3>
+        {% get_most_commented_notes as most_commented_notes %}
+        <ul>
+            {% for note in most_commented_notes %}
+                <li><a href="{{ note.get_absolute_url }}">{{ note.title }}</a></li>
+            {% endfor %}
+        </ul>
+    </div>
+</body>
+</html>
